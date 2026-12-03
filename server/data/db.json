@@ -1,0 +1,534 @@
+{
+  "users": [
+    {
+      "id": "u_mx6eb5eq617f",
+      "name": "Karan Mehta",
+      "phone": "9811223344",
+      "email": "",
+      "passwordHash": "$2a$08$tcotlFkTugaoETgoi1kfu.UxuvYP870eMxQQx7kTqbkm8UN0.1kpS",
+      "trialUsed": true,
+      "premium": {
+        "active": true,
+        "isTrial": true,
+        "plan": "1-Day Free Trial",
+        "price": 0,
+        "duration": "24 Hours",
+        "activatedAt": "2026-12-02T17:24:19.106Z",
+        "expiresAt": 1796318659106
+      },
+      "createdAt": "2026-12-02T17:24:19.106Z"
+    },
+    {
+      "id": "u_mx6ecgx3r0a1",
+      "name": "Sneha",
+      "phone": "9822334455",
+      "email": "",
+      "passwordHash": "$2a$10$CP8NL.72cHF4E2bUlQY1reT0DDgOg1wsxDIXxgeXNBl1ZMaw1TWsW",
+      "trialUsed": true,
+      "premium": {
+        "active": true,
+        "isTrial": true,
+        "plan": "1-Day Free Trial",
+        "price": 0,
+        "duration": "24 Hours",
+        "activatedAt": "2026-12-02T17:25:20.679Z",
+        "expiresAt": 1796318720679
+      },
+      "createdAt": "2026-12-02T17:25:20.679Z"
+    },
+    {
+      "id": "u_mx6ek1rqserc",
+      "name": "Rohan Yadav",
+      "phone": "9844556677",
+      "email": "",
+      "passwordHash": "$2a$10$M7GmtzxfzVWV/UT7stZ2NO.PyLNvmPGaJsBOiZI4WF6W7p/4p77PK",
+      "trialUsed": true,
+      "premium": {
+        "active": true,
+        "isTrial": true,
+        "plan": "1-Day Free Trial",
+        "price": 0,
+        "duration": "24 Hours",
+        "activatedAt": "2026-12-02T17:31:14.294Z",
+        "expiresAt": 1796319074294
+      },
+      "createdAt": "2026-12-02T17:31:14.294Z"
+    },
+    {
+      "id": "u_mx6g31r71v72",
+      "name": "Sagar Kapoor",
+      "phone": "9877665544",
+      "email": "",
+      "passwordHash": "$2a$10$qlKTZwZ6QfJ3csmm9NpV/eMA6srnDsxfKhwNUHUDLRX4fzxhs3CCW",
+      "trialUsed": true,
+      "premium": {
+        "active": true,
+        "isTrial": true,
+        "plan": "1-Day Free Trial",
+        "price": 0,
+        "duration": "24 Hours",
+        "activatedAt": "2026-12-02T18:14:00.355Z",
+        "expiresAt": 1796321640355
+      },
+      "createdAt": "2026-12-02T18:14:00.355Z"
+    },
+    {
+      "id": "u_mx6gg0t8g6l4",
+      "name": "Ananya Roy",
+      "phone": "9888776655",
+      "email": "ananya@example.com",
+      "passwordHash": "$2a$10$3gYXmMqSlppl5YRquZeWHe6bpaVVfW7M5JhTAx4LlI57EqV8vGFKi",
+      "trialUsed": true,
+      "premium": {
+        "active": true,
+        "isTrial": true,
+        "plan": "1-Day Free Trial",
+        "price": 0,
+        "duration": "24 Hours",
+        "activatedAt": "2026-12-02T18:24:05.660Z",
+        "expiresAt": 1796322245660
+      },
+      "createdAt": "2026-12-02T18:24:05.660Z"
+    },
+    {
+      "id": "u_mx6gq1imkfql",
+      "name": "jodha",
+      "phone": "8319906596",
+      "email": "jodharamgurjar43@gmail.com",
+      "passwordHash": "$2a$10$X3s19xEH.v0Oa0oBt06/resCKNZ7BuHRbFvFENzOD9cb.tNI8N/bO",
+      "trialUsed": true,
+      "premium": {
+        "active": true,
+        "isTrial": true,
+        "plan": "1-Day Free Trial",
+        "price": 0,
+        "duration": "24 Hours",
+        "activatedAt": "2026-12-02T18:31:53.134Z",
+        "expiresAt": 1796322713134
+      },
+      "createdAt": "2026-12-02T18:31:53.134Z",
+      "pendingPayment": {
+        "id": "pay_mx7bjyskd6vh",
+        "plan": "Family",
+        "price": 179,
+        "duration": "1 Month",
+        "utr": "12345678901230",
+        "submittedAt": "2026-12-03T08:54:57.764Z"
+      }
+    },
+    {
+      "id": "u_mx6gxv75z5vm",
+      "name": "Devendra Singh",
+      "phone": "9899112233",
+      "email": "",
+      "passwordHash": "$2a$10$cEs8BlCOyFsUtr17yCf6c.q2Q5GL9SIl3QG7XBpEr1G5abbxQfRga",
+      "trialUsed": true,
+      "premium": {
+        "active": true,
+        "isTrial": true,
+        "plan": "1-Day Free Trial",
+        "price": 0,
+        "duration": "24 Hours",
+        "activatedAt": "2026-12-02T18:37:58.193Z",
+        "expiresAt": 1796323078193
+      },
+      "createdAt": "2026-12-02T18:37:58.193Z"
+    },
+    {
+      "id": "u_mx6gzsz96qq1",
+      "name": "Devendra Mobile",
+      "phone": "9899112244",
+      "email": "",
+      "passwordHash": "$2a$10$SL5zLq/8FeCgeMtwZikuNu78EdUMCghuy//GMcrGBTQX4Ninq3X6O",
+      "trialUsed": true,
+      "premium": {
+        "active": true,
+        "isTrial": true,
+        "plan": "1-Day Free Trial",
+        "price": 0,
+        "duration": "24 Hours",
+        "activatedAt": "2026-12-02T18:39:28.629Z",
+        "expiresAt": 1796323168629
+      },
+      "createdAt": "2026-12-02T18:39:28.629Z"
+    },
+    {
+      "id": "u_mx6hk1wieb1k",
+      "name": "Neha Verma",
+      "phone": "9810998877",
+      "email": "",
+      "passwordHash": "$2a$10$mBKhgxIE5GjtK56U87J.C.DhEH6g4bMGMbzc6VhskcsHzB9tIwK6G",
+      "trialUsed": true,
+      "premium": {
+        "active": true,
+        "isTrial": false,
+        "plan": "Individual",
+        "price": 119,
+        "duration": "1 Month",
+        "ref": "432198765432",
+        "activatedAt": "2026-12-03T08:49:34.251Z"
+      },
+      "createdAt": "2026-12-02T18:55:13.314Z",
+      "pendingPayment": null
+    }
+  ],
+  "events": [
+    {
+      "id": "mx7bjysm8e26",
+      "event": "PAYMENT PENDING VERIFICATION",
+      "name": "jodha",
+      "phone": "+91 8319906596",
+      "email": "jodharamgurjar43@gmail.com",
+      "plan": "Family (1 Month)",
+      "amount": "₹179",
+      "ref": "12345678901230",
+      "time": "3/12/2026, 2:24:57 pm"
+    },
+    {
+      "id": "mx7bjnqp5dog",
+      "event": "LOGIN",
+      "name": "jodha",
+      "phone": "+91 8319906596",
+      "email": "jodharamgurjar43@gmail.com",
+      "plan": "1-Day Free Trial",
+      "amount": "-",
+      "ref": "User Login",
+      "time": "3/12/2026, 2:24:43 pm"
+    },
+    {
+      "id": "mx7bhspc9e2t",
+      "event": "PAYMENT REJECTED",
+      "name": "Neha Verma",
+      "phone": "+91 9810998877",
+      "email": "-",
+      "plan": "Duo (1 Month)",
+      "amount": "₹149",
+      "ref": "123456789123",
+      "time": "3/12/2026, 2:23:16 pm"
+    },
+    {
+      "id": "mx7be2ymdmi4",
+      "event": "PAYMENT PENDING VERIFICATION",
+      "name": "Neha Verma",
+      "phone": "+91 9810998877",
+      "email": "Not linked",
+      "plan": "Duo (1 Month)",
+      "amount": "₹149",
+      "ref": "123456789123",
+      "time": "3/12/2026, 2:20:23 pm"
+    },
+    {
+      "id": "mx7bd165tm2j",
+      "event": "PAYMENT APPROVED",
+      "name": "Neha Verma",
+      "phone": "+91 9810998877",
+      "email": "-",
+      "plan": "Individual (1 Month)",
+      "amount": "₹119",
+      "ref": "432198765432",
+      "time": "3/12/2026, 2:19:34 pm"
+    },
+    {
+      "id": "mx6hkynxuiup",
+      "event": "PAYMENT PENDING VERIFICATION",
+      "name": "Neha Verma",
+      "phone": "+91 9810998877",
+      "email": "Not linked",
+      "plan": "Individual (1 Month)",
+      "amount": "₹119",
+      "ref": "432198765432",
+      "time": "3/12/2026, 12:25:55 am"
+    },
+    {
+      "id": "mx6hk1wn7j0d",
+      "event": "SIGNUP (OTP Verified) + 1-Day Trial",
+      "name": "Neha Verma",
+      "phone": "+91 9810998877",
+      "email": "Not linked",
+      "plan": "1-Day Free Trial (24h)",
+      "amount": "₹0",
+      "ref": "Mobile OTP Verified",
+      "time": "3/12/2026, 12:25:13 am"
+    },
+    {
+      "id": "mx6hhxvzgqsr",
+      "event": "SUBSCRIPTION ACTIVATED",
+      "name": "Guest Member",
+      "phone": "Not added",
+      "email": "Guest",
+      "plan": "Individual (1 Month)",
+      "amount": "₹119",
+      "ref": "UPI37614796",
+      "time": "3/12/2026, 12:23:34 am"
+    },
+    {
+      "id": "mx6heq3zps5o",
+      "event": "SUBSCRIPTION ACTIVATED",
+      "name": "Guest Member",
+      "phone": "Not added",
+      "email": "Guest",
+      "plan": "Family (1 Month)",
+      "amount": "₹179",
+      "ref": "UPI37464748",
+      "time": "3/12/2026, 12:21:04 am"
+    },
+    {
+      "id": "mx6helaj3wgc",
+      "event": "SUBSCRIPTION ACTIVATED",
+      "name": "Guest Member",
+      "phone": "Not added",
+      "email": "Guest",
+      "plan": "Individual (1 Month)",
+      "amount": "₹119",
+      "ref": "UPI37458505",
+      "time": "3/12/2026, 12:20:58 am"
+    },
+    {
+      "id": "mx6h4imd1rwy",
+      "event": "SUBSCRIPTION ACTIVATED",
+      "name": "Guest Member",
+      "phone": "Not added",
+      "email": "Guest",
+      "plan": "Individual (1 Month)",
+      "amount": "₹119",
+      "ref": "UTR44556677",
+      "time": "3/12/2026, 12:13:08 am"
+    },
+    {
+      "id": "mx6gzszcy4k0",
+      "event": "SIGNUP (OTP Verified) + 1-Day Trial",
+      "name": "Devendra Mobile",
+      "phone": "+91 9899112244",
+      "email": "Not linked",
+      "plan": "1-Day Free Trial (24h)",
+      "amount": "₹0",
+      "ref": "Mobile OTP Verified",
+      "time": "3/12/2026, 12:09:28 am"
+    },
+    {
+      "id": "mx6gys0ehw0x",
+      "event": "LOGIN",
+      "name": "Devendra Singh",
+      "phone": "+91 9899112233",
+      "email": "Not linked",
+      "plan": "1-Day Free Trial",
+      "amount": "-",
+      "ref": "User Login",
+      "time": "3/12/2026, 12:08:40 am"
+    },
+    {
+      "id": "mx6gxv7a3418",
+      "event": "SIGNUP (OTP Verified) + 1-Day Trial",
+      "name": "Devendra Singh",
+      "phone": "+91 9899112233",
+      "email": "Not linked",
+      "plan": "1-Day Free Trial (24h)",
+      "amount": "₹0",
+      "ref": "Mobile OTP Verified",
+      "time": "3/12/2026, 12:07:58 am"
+    },
+    {
+      "id": "mx6gr0v4tzfg",
+      "event": "LOGIN",
+      "name": "jodha",
+      "phone": "+91 8319906596",
+      "email": "jodharamgurjar43@gmail.com",
+      "plan": "1-Day Free Trial",
+      "amount": "-",
+      "ref": "User Login",
+      "time": "3/12/2026, 12:02:38 am"
+    },
+    {
+      "id": "mx6gq1io5l6s",
+      "event": "SIGNUP (OTP Verified) + 1-Day Trial",
+      "name": "jodha",
+      "phone": "+91 8319906596",
+      "email": "jodharamgurjar43@gmail.com",
+      "plan": "1-Day Free Trial (24h)",
+      "amount": "₹0",
+      "ref": "Mobile OTP Verified",
+      "time": "3/12/2026, 12:01:53 am"
+    },
+    {
+      "id": "mx6ggrrh6c4n",
+      "event": "LOGIN",
+      "name": "Ananya Roy",
+      "phone": "+91 9888776655",
+      "email": "ananya@example.com",
+      "plan": "1-Day Free Trial",
+      "amount": "-",
+      "ref": "User Login",
+      "time": "2/12/2026, 11:54:40 pm"
+    },
+    {
+      "id": "mx6gg0temjb8",
+      "event": "SIGNUP (OTP Verified) + 1-Day Trial",
+      "name": "Ananya Roy",
+      "phone": "+91 9888776655",
+      "email": "ananya@example.com",
+      "plan": "1-Day Free Trial (24h)",
+      "amount": "₹0",
+      "ref": "Mobile OTP Verified",
+      "time": "2/12/2026, 11:54:05 pm"
+    },
+    {
+      "id": "mx6g3uv5dn7x",
+      "event": "LOGIN",
+      "name": "Sagar Kapoor",
+      "phone": "+91 9877665544",
+      "email": "Not linked",
+      "plan": "1-Day Free Trial",
+      "amount": "-",
+      "ref": "User Login",
+      "time": "2/12/2026, 11:44:38 pm"
+    },
+    {
+      "id": "mx6g31rikjlq",
+      "event": "SIGNUP (OTP Verified) + 1-Day Trial",
+      "name": "Sagar Kapoor",
+      "phone": "+91 9877665544",
+      "email": "Not linked",
+      "plan": "1-Day Free Trial (24h)",
+      "amount": "₹0",
+      "ref": "Mobile OTP Verified",
+      "time": "2/12/2026, 11:44:00 pm"
+    },
+    {
+      "id": "mx6el37j1b40",
+      "event": "LOGIN",
+      "name": "Rohan Yadav",
+      "phone": "+91 9844556677",
+      "email": "Not linked",
+      "plan": "1-Day Free Trial",
+      "amount": "-",
+      "ref": "User Login",
+      "time": "2/12/2026, 11:02:02 pm"
+    },
+    {
+      "id": "mx6ek1rvo7cs",
+      "event": "SIGNUP (OTP Verified) + 1-Day Trial",
+      "name": "Rohan Yadav",
+      "phone": "+91 9844556677",
+      "email": "Not linked",
+      "plan": "1-Day Free Trial (24h)",
+      "amount": "₹0",
+      "ref": "Mobile OTP Verified",
+      "time": "2/12/2026, 11:01:14 pm"
+    },
+    {
+      "id": "mx6ed2cec8lk",
+      "event": "LOGIN",
+      "name": "Sneha",
+      "phone": "+91 9822334455",
+      "email": "Not linked",
+      "plan": "1-Day Free Trial",
+      "amount": "-",
+      "ref": "User Login",
+      "time": "2/12/2026, 10:55:48 pm"
+    },
+    {
+      "id": "mx6ecgx64jj7",
+      "event": "SIGNUP + 1-Day Free Trial",
+      "name": "Sneha",
+      "phone": "+91 9822334455",
+      "email": "Not linked",
+      "plan": "1-Day Free Trial (24h)",
+      "amount": "₹0",
+      "ref": "Auto Trial",
+      "time": "2/12/2026, 10:55:20 pm"
+    },
+    {
+      "id": "mx6ec6j2zrz4",
+      "event": "LOGIN (Mobile OTP)",
+      "name": "Karan Mehta",
+      "phone": "+91 9811223344",
+      "email": "Not linked",
+      "plan": "1-Day Free Trial",
+      "amount": "-",
+      "ref": "Mobile OTP Verified",
+      "time": "2/12/2026, 10:55:07 pm"
+    },
+    {
+      "id": "mx6eb5eva0cj",
+      "event": "SIGNUP (Mobile OTP + 1-Day Trial)",
+      "name": "Karan Mehta",
+      "phone": "+91 9811223344",
+      "email": "Not linked",
+      "plan": "1-Day Free Trial",
+      "amount": "₹0",
+      "ref": "Mobile OTP Verified",
+      "time": "2/12/2026, 10:54:19 pm"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay_mx7bjyskd6vh",
+      "userId": "u_mx6gq1imkfql",
+      "userName": "jodha",
+      "userPhone": "+91 8319906596",
+      "userEmail": "jodharamgurjar43@gmail.com",
+      "plan": "Family",
+      "price": 179,
+      "duration": "1 Month",
+      "utr": "12345678901230",
+      "status": "pending",
+      "createdAt": "2026-12-03T08:54:57.764Z"
+    },
+    {
+      "id": "pay_mx7be2ykp4hm",
+      "userId": "u_mx6hk1wieb1k",
+      "userName": "Neha Verma",
+      "userPhone": "+91 9810998877",
+      "userEmail": "-",
+      "plan": "Duo",
+      "price": 149,
+      "duration": "1 Month",
+      "utr": "123456789123",
+      "status": "rejected",
+      "createdAt": "2026-12-03T08:50:23.229Z",
+      "reviewedAt": "2026-12-03T08:53:16.559Z"
+    },
+    {
+      "id": "pay_mx6hkynwv3ct",
+      "userId": "u_mx6hk1wieb1k",
+      "userName": "Neha Verma",
+      "userPhone": "+91 9810998877",
+      "userEmail": "-",
+      "plan": "Individual",
+      "price": 119,
+      "duration": "1 Month",
+      "utr": "432198765432",
+      "status": "approved",
+      "createdAt": "2026-12-02T18:55:55.772Z",
+      "reviewedAt": "2026-12-03T08:49:34.251Z"
+    }
+  ],
+  "otps": {
+    "9833445566": {
+      "otpHash": "c5f314d78d5e160b66d413f88e54993e5fab3b56e6b0f8f727b76d61298a2708",
+      "expiresAt": 1796235217034,
+      "attempts": 0
+    },
+    "9855667788": {
+      "otpHash": "452e45d486fa3b30058cde7f58fb46b6ffa066e1d6e1f3d1cf5a467a50c56fbd",
+      "expiresAt": 1796233057548,
+      "attempts": 0
+    },
+    "9866778899": {
+      "otpHash": "7cf5c9a4fec55c227fd2ecf351376b699365fd3ad80d3c459fbcf0b6e8608d96",
+      "expiresAt": 1796233234437,
+      "attempts": 0
+    },
+    "9877001122": {
+      "otpHash": "b8b90295c0b7f83b9b17b59508ab8b1556cdafdf5e579dab2feedc73e4e94d93",
+      "expiresAt": 1796235623372,
+      "attempts": 0
+    },
+    "9888001122": {
+      "otpHash": "d46f13f5266f649ef1f132c397bb66e388861b2404cb6c6238406f51653ca64d",
+      "expiresAt": 1796236235638,
+      "attempts": 0
+    }
+  },
+  "jwtSecret": "120176f375d6f5ec0fe87ff66f83fc86b52c735d8276717b"
+}

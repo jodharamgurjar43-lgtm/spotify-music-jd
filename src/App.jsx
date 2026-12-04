@@ -102,6 +102,7 @@ export default function App() {
   const hasStartedRef = useRef(false);
   const nextDynIdRef = useRef(1000);
   const searchTokenRef = useRef(0);
+  const searchCacheRef = useRef(new Map());
   const canvasRef = useRef(null);
 
   songsRef.current = songs;
@@ -455,11 +456,16 @@ export default function App() {
         } else {
           let ok = false;
           try {
-            let { items, nextpage } = await fetchBackendYoutubeSongs(trimmed, 25);
+            const cacheKey = trimmed.toLowerCase();
+            let cached = searchCacheRef.current.get(cacheKey);
+            let { items, nextpage } = cached || await fetchBackendYoutubeSongs(trimmed, 25);
             if (!items || items.length === 0) {
               const pipedRes = await fetchPipedSongs(trimmed, 25);
               items = pipedRes.items;
               nextpage = pipedRes.nextpage;
+            }
+            if (!cached && items && items.length > 0) {
+              searchCacheRef.current.set(cacheKey, { items, nextpage });
             }
             if (token !== searchTokenRef.current) return;
             if (items && items.length > 0) {

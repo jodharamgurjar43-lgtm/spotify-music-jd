@@ -874,7 +874,7 @@ export default function App() {
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
-                    padding: "70px 24px max(76px, env(safe-area-inset-bottom, 76px))",
+                    padding: "70px 24px max(110px, env(safe-area-inset-bottom, 110px))",
                     overflow: "hidden"
                   }}
                 >

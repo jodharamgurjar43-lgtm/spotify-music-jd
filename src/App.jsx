@@ -47,7 +47,25 @@ export default function App() {
     if (nextView === activeView) return;
     setViewHistory(prev => [...prev.slice(0, historyIndex + 1), nextView]);
     setHistoryIndex(prev => prev + 1);
+    try {
+      window.history.pushState({ view: nextView }, "");
+    } catch (_) {}
   }
+
+  useEffect(() => {
+    try {
+      window.history.replaceState({ view: "home" }, "");
+    } catch (_) {}
+    function onPopState() {
+      setFullPlayerOpen(open => {
+        if (open) return false;
+        setHistoryIndex(i => Math.max(0, i - 1));
+        return false;
+      });
+    }
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isDark, setIsDark] = useState(true);
   const [progress, setProgress] = useState({ current: 0, duration: 0 });

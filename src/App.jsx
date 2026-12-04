@@ -792,13 +792,13 @@ export default function App() {
       {/* FULL SCREEN NOW PLAYING (INSTAGRAM REELS STYLE) */}
       {fullPlayerOpen && (
         <div
+          className="reels-overlay"
           style={{
             position: "fixed",
             inset: 0,
             zIndex: 2000,
             background: REEL_GRADIENTS[currentIndex % REEL_GRADIENTS.length],
             transition: "background 0.6s ease",
-            padding: "16px",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -844,7 +844,7 @@ export default function App() {
           {/* Vertical Snap-Scroll Reels Feed */}
           <div
             ref={reelFeedRef}
-            className="no-scrollbar"
+            className="no-scrollbar reels-feed"
             onScroll={(e) => {
               if (isProgrammaticScrollRef.current) return;
               const el = e.currentTarget;
@@ -857,13 +857,6 @@ export default function App() {
               }, 120);
             }}
             style={{
-              height: "calc(100vh - 32px)",
-              width: "100%",
-              maxWidth: 420,
-              margin: "0 auto",
-              borderRadius: 24,
-              border: "1px solid rgba(255,255,255,0.12)",
-              boxShadow: "0 24px 64px rgba(0,0,0,0.65)",
               overflowY: "auto",
               scrollSnapType: "y mandatory"
             }}
@@ -881,7 +874,7 @@ export default function App() {
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
-                    padding: "70px 24px 48px",
+                    padding: "70px 24px max(76px, env(safe-area-inset-bottom, 76px))",
                     overflow: "hidden"
                   }}
                 >
@@ -902,7 +895,7 @@ export default function App() {
                     }}
                   />
 
-                  <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 18, margin: "auto 0" }}>
+                  <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 16, margin: "12px 0 auto" }}>
                     <img
                       src={song.cover}
                       alt={song.title}

@@ -336,8 +336,10 @@ export default function App() {
   }
 
   function seekToPct(e) {
+    const clientX = e.touches?.[0]?.clientX ?? e.changedTouches?.[0]?.clientX ?? e.clientX;
+    if (typeof clientX !== "number") return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const pct = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
     if (activeEngineRef.current === "youtube" && ytReadyRef.current && ytPlayerRef.current) {
       const dur = ytPlayerRef.current.getDuration();
       if (dur) {
@@ -1114,7 +1116,12 @@ export default function App() {
           </div>
           <div className="progress-container">
             <span className="time">{formatTime(progress.current)}</span>
-            <div className="progress-bar-wrap" onClick={seekToPct}>
+            <div
+              className="progress-bar-wrap"
+              onClick={seekToPct}
+              onTouchStart={seekToPct}
+              onTouchMove={seekToPct}
+            >
               <div className="progress-bar-bg">
                 <div className="progress-bar-fill" style={{ width: `${pctFill}%` }} />
               </div>

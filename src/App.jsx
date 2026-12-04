@@ -65,6 +65,7 @@ export default function App() {
   const [ytModalOpen, setYtModalOpen] = useState(false);
   const [ytApiKeyState, setYtApiKeyState] = useState(getYtApiKey);
   const [timerLeftSec, setTimerLeftSec] = useState(0);
+  const [fullPlayerOpen, setFullPlayerOpen] = useState(false);
 
   // Search state
   const [searchQuery, setSearchQuery] = useState("");
@@ -716,6 +717,104 @@ export default function App() {
 
   return (
     <>
+      {/* FULL SCREEN NOW PLAYING */}
+      {fullPlayerOpen && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 2000,
+            background: "linear-gradient(180deg, #1f1f2e 0%, #121212 65%, #000 100%)",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            padding: "20px 24px 32px",
+            color: "#fff"
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <button
+              className="ctrl-btn"
+              onClick={() => setFullPlayerOpen(false)}
+              aria-label="Close Full Screen"
+              style={{ fontSize: 20 }}
+            >
+              <i className="fas fa-chevron-down" />
+            </button>
+            <span style={{ fontSize: 13, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: "#b3b3b3" }}>
+              Now Playing
+            </span>
+            <button
+              className="ctrl-btn"
+              onClick={() => { setFullPlayerOpen(false); setActiveView("lyrics"); }}
+              aria-label="Lyrics"
+              style={{ fontSize: 18 }}
+            >
+              <i className="fas fa-align-left" />
+            </button>
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 20, margin: "auto 0" }}>
+            <img
+              src={currentSong.cover}
+              alt={currentSong.title}
+              style={{
+                width: "min(78vw, 320px)",
+                height: "min(78vw, 320px)",
+                borderRadius: 12,
+                objectFit: "cover",
+                boxShadow: "0 16px 48px rgba(0,0,0,0.65)"
+              }}
+            />
+            <div style={{ width: "min(88vw, 420px)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontSize: 22, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                  {currentSong.title}
+                </div>
+                <div style={{ fontSize: 15, color: "#b3b3b3", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                  {currentSong.artist}
+                </div>
+              </div>
+              <button
+                className={`like-btn ${likedIds.has(currentSong.id) ? "liked" : ""}`}
+                onClick={toggleLikeCurrent}
+                aria-label="Like Song"
+                style={{ fontSize: 22 }}
+              >
+                <i className={`${likedIds.has(currentSong.id) ? "fas" : "far"} fa-heart`} />
+              </button>
+            </div>
+          </div>
+
+          <div style={{ width: "min(90vw, 460px)", margin: "0 auto", display: "flex", flexDirection: "column", gap: 16 }}>
+            <div className="progress-container" style={{ width: "100%" }}>
+              <span className="time">{formatTime(progress.current)}</span>
+              <div
+                className="progress-bar-wrap"
+                onClick={seekToPct}
+                onTouchStart={seekToPct}
+                onTouchMove={seekToPct}
+              >
+                <div className="progress-bar-bg">
+                  <div className="progress-bar-fill" style={{ width: `${pctFill}%` }} />
+                </div>
+              </div>
+              <span className="time">{progress.duration ? formatTime(progress.duration) : currentSong.duration}</span>
+            </div>
+
+            <div className="controls" style={{ justifyContent: "space-around" }}>
+              <button className={`ctrl-btn ${isShuffle ? "active" : ""}`} onClick={() => setIsShuffle(s => !s)} aria-label="Shuffle"><i className="fas fa-random" /></button>
+              <button className="ctrl-btn" onClick={handlePrev} aria-label="Previous" style={{ fontSize: 24 }}><i className="fas fa-step-backward" /></button>
+              <button className="play-pause-btn" onClick={togglePlay} aria-label="Play or Pause" style={{ width: 56, height: 56, fontSize: 22 }}>
+                <i className={`fas ${isPlaying ? "fa-pause" : "fa-play"}`} />
+              </button>
+              <button className="ctrl-btn" onClick={handleNext} aria-label="Next" style={{ fontSize: 24 }}><i className="fas fa-step-forward" /></button>
+              <button className={`ctrl-btn ${isRepeat ? "active" : ""}`} onClick={() => setIsRepeat(r => !r)} aria-label="Repeat"><i className="fas fa-redo" /></button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* TOASTS */}
       <div className="toast-container">
         {toasts.map(t => (
@@ -1089,8 +1188,14 @@ export default function App() {
       {/* PLAYER BAR */}
       <footer className="player">
         <div className="player-left">
-          <img src={currentSong.cover} alt={currentSong.title} className="player-cover" />
-          <div className="player-info">
+          <img
+            src={currentSong.cover}
+            alt={currentSong.title}
+            className="player-cover"
+            style={{ cursor: "pointer" }}
+            onClick={() => setFullPlayerOpen(true)}
+          />
+          <div className="player-info" style={{ cursor: "pointer" }} onClick={() => setFullPlayerOpen(true)}>
             <span className="player-title">{currentSong.title}</span>
             <span className="player-artist">{currentSong.artist}</span>
           </div>
@@ -1100,6 +1205,9 @@ export default function App() {
             </button>
             <button className="like-btn" onClick={() => setActiveView("lyrics")} aria-label="Show Lyrics">
               <i className="fas fa-align-left" />
+            </button>
+            <button className="like-btn" onClick={() => setFullPlayerOpen(true)} aria-label="Full Screen Player">
+              <i className="fas fa-expand-alt" />
             </button>
           </div>
         </div>

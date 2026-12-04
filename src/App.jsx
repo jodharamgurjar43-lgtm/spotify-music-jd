@@ -37,7 +37,17 @@ export default function App() {
   const [isMuted, setIsMuted] = useState(false);
   const [likedIds, setLikedIds] = useState(() => new Set());
   const [queue, setQueue] = useState([]);
-  const [activeView, setActiveView] = useState("home");
+  const [viewHistory, setViewHistory] = useState(["home"]);
+  const [historyIndex, setHistoryIndex] = useState(0);
+  const activeView = viewHistory[historyIndex];
+  const canGoBack = historyIndex > 0;
+  const canGoForward = historyIndex < viewHistory.length - 1;
+
+  function setActiveView(nextView) {
+    if (nextView === activeView) return;
+    setViewHistory(prev => [...prev.slice(0, historyIndex + 1), nextView]);
+    setHistoryIndex(prev => prev + 1);
+  }
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isDark, setIsDark] = useState(true);
   const [progress, setProgress] = useState({ current: 0, duration: 0 });
@@ -841,8 +851,20 @@ export default function App() {
               <i className="fas fa-bars" />
             </button>
             <div className="nav-arrows">
-              <button className="arrow-btn" onClick={() => window.history.back()} aria-label="Back"><i className="fas fa-chevron-left" /></button>
-              <button className="arrow-btn" onClick={() => window.history.forward()} aria-label="Forward"><i className="fas fa-chevron-right" /></button>
+              <button
+                className="arrow-btn"
+                onClick={() => canGoBack && setHistoryIndex(i => i - 1)}
+                disabled={!canGoBack}
+                style={{ opacity: canGoBack ? 1 : 0.4, cursor: canGoBack ? "pointer" : "default" }}
+                aria-label="Back"
+              ><i className="fas fa-chevron-left" /></button>
+              <button
+                className="arrow-btn"
+                onClick={() => canGoForward && setHistoryIndex(i => i + 1)}
+                disabled={!canGoForward}
+                style={{ opacity: canGoForward ? 1 : 0.4, cursor: canGoForward ? "pointer" : "default" }}
+                aria-label="Forward"
+              ><i className="fas fa-chevron-right" /></button>
             </div>
             <div className="search-bar">
               <i className="fas fa-search search-icon" />

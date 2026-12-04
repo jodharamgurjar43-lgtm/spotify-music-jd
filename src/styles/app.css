@@ -344,7 +344,7 @@ button { font-family: inherit; cursor: pointer; }
   :root { --player-height: 114px; --mobile-nav-height: 58px; }
   .sidebar { bottom: 0; z-index: 1400; }
   .topbar { padding: 10px 12px; gap: 6px; }
-  .nav-arrows { display: none; }
+  .nav-arrows { display: flex; gap: 4px; }
   .search-bar { max-width: none; }
   .search-bar input { padding: 8px 10px 8px 32px; font-size: 13px; }
   .search-icon { left: 11px; font-size: 13px; }

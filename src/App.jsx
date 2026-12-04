@@ -331,7 +331,7 @@ export default function App() {
       } else {
         pendingYtRef.current = song.youtubeId;
       }
-      showToast(`🎵 Full Song: ${song.title}`, "success");
+      if (!fullPlayerOpen) showToast(`🎵 Full Song: ${song.title}`, "success");
       return;
     }
 

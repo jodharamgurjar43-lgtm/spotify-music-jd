@@ -23,6 +23,14 @@ import SongTable from "./components/SongTable";
 import AdminPage from "./components/AdminPage";
 import { AccountModal, AuthModal, PremiumModal, SleepModal, YtKeyModal } from "./components/Modals";
 
+const REEL_GRADIENTS = [
+  "linear-gradient(135deg, #1a1033 0%, #0f172a 50%, #092e20 100%)",
+  "linear-gradient(135deg, #3b0764 0%, #1e1b4b 50%, #0f172a 100%)",
+  "linear-gradient(135deg, #064e3b 0%, #0f172a 50%, #312e81 100%)",
+  "linear-gradient(135deg, #4c0519 0%, #1f122b 50%, #0f172a 100%)",
+  "linear-gradient(135deg, #0c4a6e 0%, #1e1b4b 50%, #064e3b 100%)"
+];
+
 export default function App() {
   if (typeof window !== "undefined" && window.location.pathname === "/admin") {
     return <AdminPage />;
@@ -103,6 +111,46 @@ export default function App() {
   const nextDynIdRef = useRef(1000);
   const searchTokenRef = useRef(0);
   const searchCacheRef = useRef(new Map());
+  const reelTouchYRef = useRef(null);
+  const reelWheelLockRef = useRef(0);
+  const reelScrollTimerRef = useRef(null);
+  const reelFeedRef = useRef(null);
+  const isProgrammaticScrollRef = useRef(false);
+
+  useEffect(() => {
+    if (!fullPlayerOpen || !reelFeedRef.current) return;
+    const container = reelFeedRef.current;
+    const cards = container.querySelectorAll("[data-reel-index]");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (isProgrammaticScrollRef.current) return;
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const idx = Number(entry.target.getAttribute("data-reel-index"));
+            if (!Number.isNaN(idx) && idx !== currentIndexRef.current) {
+              playSong(idx);
+            }
+          }
+        }
+      },
+      { root: container, threshold: 0.7 }
+    );
+    cards.forEach((c) => observer.observe(c));
+    return () => observer.disconnect();
+  }, [fullPlayerOpen, songs.length]);
+
+  useEffect(() => {
+    if (fullPlayerOpen && reelFeedRef.current) {
+      isProgrammaticScrollRef.current = true;
+      reelFeedRef.current.scrollTo({
+        top: currentIndex * reelFeedRef.current.clientHeight,
+        behavior: "smooth"
+      });
+      setTimeout(() => {
+        isProgrammaticScrollRef.current = false;
+      }, 450);
+    }
+  }, [fullPlayerOpen, currentIndex]);
   const canvasRef = useRef(null);
 
   songsRef.current = songs;
@@ -741,124 +789,210 @@ export default function App() {
 
   return (
     <>
-      {/* FULL SCREEN NOW PLAYING */}
+      {/* FULL SCREEN NOW PLAYING (INSTAGRAM REELS STYLE) */}
       {fullPlayerOpen && (
         <div
           style={{
             position: "fixed",
             inset: 0,
             zIndex: 2000,
-            background: "linear-gradient(180deg, #1f1f2e 0%, #121212 65%, #000 100%)",
+            background: REEL_GRADIENTS[currentIndex % REEL_GRADIENTS.length],
+            transition: "background 0.6s ease",
+            padding: "16px",
             display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            padding: "20px 24px 32px",
+            alignItems: "center",
+            justifyContent: "center",
             color: "#fff"
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          {/* Fixed Top Bar */}
+          <div
+            style={{
+              position: "fixed",
+              top: 0,
+              left: 0,
+              right: 0,
+              zIndex: 2010,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              padding: "16px 20px",
+              background: "linear-gradient(180deg, rgba(0,0,0,0.7) 0%, transparent 100%)"
+            }}
+          >
             <button
               className="ctrl-btn"
               onClick={() => setFullPlayerOpen(false)}
               aria-label="Close Full Screen"
-              style={{ fontSize: 20 }}
+              style={{ fontSize: 20, color: "#fff" }}
             >
               <i className="fas fa-chevron-down" />
             </button>
-            <span style={{ fontSize: 13, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: "#b3b3b3" }}>
-              Now Playing
+            <span style={{ fontSize: 13, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: "#e5e7eb" }}>
+              Reels Player
             </span>
             <button
               className="ctrl-btn"
               onClick={() => { setFullPlayerOpen(false); setActiveView("lyrics"); }}
               aria-label="Lyrics"
-              style={{ fontSize: 18 }}
+              style={{ fontSize: 18, color: "#fff" }}
             >
               <i className="fas fa-align-left" />
             </button>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 20, margin: "auto 0" }}>
-            <img
-              src={currentSong.cover}
-              alt={currentSong.title}
-              style={{
-                width: "min(78vw, 320px)",
-                height: "min(78vw, 320px)",
-                borderRadius: 12,
-                objectFit: "cover",
-                boxShadow: "0 16px 48px rgba(0,0,0,0.65)"
-              }}
-            />
-            <div style={{ width: "min(88vw, 420px)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-              <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: 22, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                  {currentSong.title}
-                </div>
-                <div style={{ fontSize: 15, color: "#b3b3b3", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                  {currentSong.artist}
-                </div>
-              </div>
-              <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                <button
-                  className="like-btn"
-                  onClick={() => {
-                    const shareText = `🎵 ${currentSong.title} - ${currentSong.artist}\n${window.location.origin}`;
-                    if (navigator.share) {
-                      navigator.share({ title: currentSong.title, text: shareText, url: window.location.origin }).catch(() => {});
-                    } else if (navigator.clipboard) {
-                      navigator.clipboard.writeText(shareText).then(() => showToast("🔗 Song link copied!", "success")).catch(() => {});
-                    }
+          {/* Vertical Snap-Scroll Reels Feed */}
+          <div
+            ref={reelFeedRef}
+            className="no-scrollbar"
+            onScroll={(e) => {
+              if (isProgrammaticScrollRef.current) return;
+              const el = e.currentTarget;
+              if (reelScrollTimerRef.current) clearTimeout(reelScrollTimerRef.current);
+              reelScrollTimerRef.current = setTimeout(() => {
+                const idx = Math.round(el.scrollTop / el.clientHeight);
+                if (idx >= 0 && idx < songs.length && idx !== currentIndex) {
+                  playSong(idx);
+                }
+              }, 120);
+            }}
+            style={{
+              height: "calc(100vh - 32px)",
+              width: "100%",
+              maxWidth: 420,
+              margin: "0 auto",
+              borderRadius: 24,
+              border: "1px solid rgba(255,255,255,0.12)",
+              boxShadow: "0 24px 64px rgba(0,0,0,0.65)",
+              overflowY: "auto",
+              scrollSnapType: "y mandatory"
+            }}
+          >
+            {songs.slice(0, 20).map((song, idx) => {
+              const isCurrent = currentSong.id === song.id;
+              return (
+                <div
+                  key={song.id}
+                  data-reel-index={idx}
+                  style={{
+                    position: "relative",
+                    height: "100vh",
+                    scrollSnapAlign: "start",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    padding: "70px 24px 48px",
+                    overflow: "hidden"
                   }}
-                  aria-label="Share Song"
-                  style={{ fontSize: 20 }}
                 >
-                  <i className="fas fa-share-alt" />
-                </button>
-                <button
-                  className={`like-btn ${likedIds.has(currentSong.id) ? "liked" : ""}`}
-                  onClick={toggleLikeCurrent}
-                  aria-label="Like Song"
-                  style={{ fontSize: 22 }}
-                >
-                  <i className={`${likedIds.has(currentSong.id) ? "fas" : "far"} fa-heart`} />
-                </button>
-              </div>
-            </div>
-            <div className={`eq-bars ${isPlaying ? "" : "paused"}`} aria-hidden="true">
-              <span className="eq-bar" style={{ animationDelay: "0s" }} />
-              <span className="eq-bar" style={{ animationDelay: "0.15s" }} />
-              <span className="eq-bar" style={{ animationDelay: "0.3s" }} />
-              <span className="eq-bar" style={{ animationDelay: "0.1s" }} />
-              <span className="eq-bar" style={{ animationDelay: "0.25s" }} />
-            </div>
-          </div>
+                  <img
+                    src={song.cover}
+                    alt=""
+                    aria-hidden="true"
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      zIndex: 0,
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      filter: "blur(45px) brightness(0.32) saturate(1.3)",
+                      transform: "scale(1.15)",
+                      pointerEvents: "none"
+                    }}
+                  />
 
-          <div style={{ width: "min(90vw, 460px)", margin: "0 auto", display: "flex", flexDirection: "column", gap: 16 }}>
-            <div className="progress-container" style={{ width: "100%" }}>
-              <span className="time">{formatTime(progress.current)}</span>
-              <div
-                className="progress-bar-wrap"
-                onClick={seekToPct}
-                onTouchStart={seekToPct}
-                onTouchMove={seekToPct}
-              >
-                <div className="progress-bar-bg">
-                  <div className="progress-bar-fill" style={{ width: `${pctFill}%` }} />
+                  <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 18, margin: "auto 0" }}>
+                    <img
+                      src={song.cover}
+                      alt={song.title}
+                      style={{
+                        width: "min(76vw, 310px)",
+                        height: "min(76vw, 310px)",
+                        borderRadius: 14,
+                        objectFit: "cover",
+                        boxShadow: "0 16px 48px rgba(0,0,0,0.65)"
+                      }}
+                    />
+                    <div style={{ width: "min(88vw, 360px)", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 10 }}>
+                      <div style={{ width: "100%", minWidth: 0 }}>
+                        <div style={{ fontSize: 22, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                          {song.title}
+                        </div>
+                        <div style={{ fontSize: 15, color: "#b3b3b3", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                          {song.artist}
+                        </div>
+                      </div>
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 18 }}>
+                        <button
+                          className="like-btn"
+                          onClick={() => {
+                            const shareText = `🎵 ${song.title} - ${song.artist}\n${window.location.origin}`;
+                            if (navigator.share) {
+                              navigator.share({ title: song.title, text: shareText, url: window.location.origin }).catch(() => {});
+                            } else if (navigator.clipboard) {
+                              navigator.clipboard.writeText(shareText).then(() => showToast("🔗 Song link copied!", "success")).catch(() => {});
+                            }
+                          }}
+                          aria-label="Share Song"
+                          style={{ fontSize: 20 }}
+                        >
+                          <i className="fas fa-share-alt" />
+                        </button>
+                        <button
+                          className={`like-btn ${likedIds.has(song.id) ? "liked" : ""}`}
+                          onClick={() => toggleLikeCurrent()}
+                          aria-label="Like Song"
+                          style={{ fontSize: 22 }}
+                        >
+                          <i className={`${likedIds.has(song.id) ? "fas" : "far"} fa-heart`} />
+                        </button>
+                      </div>
+                    </div>
+                    <div className={`eq-bars ${isCurrent && isPlaying ? "" : "paused"}`} aria-hidden="true">
+                      <span className="eq-bar" style={{ animationDelay: "0s" }} />
+                      <span className="eq-bar" style={{ animationDelay: "0.15s" }} />
+                      <span className="eq-bar" style={{ animationDelay: "0.3s" }} />
+                      <span className="eq-bar" style={{ animationDelay: "0.1s" }} />
+                      <span className="eq-bar" style={{ animationDelay: "0.25s" }} />
+                    </div>
+                  </div>
+
+                  <div style={{ position: "relative", zIndex: 1, width: "100%", margin: "0 auto", display: "flex", flexDirection: "column", gap: 14 }}>
+                    <div className="progress-container" style={{ width: "100%", display: "flex", alignItems: "center", gap: 10 }}>
+                      <span className="time" style={{ minWidth: 36, textAlign: "right" }}>{isCurrent ? formatTime(progress.current) : "0:00"}</span>
+                      <div
+                        className="progress-bar-wrap"
+                        style={{ flex: 1 }}
+                        onClick={seekToPct}
+                        onTouchStart={seekToPct}
+                        onTouchMove={seekToPct}
+                      >
+                        <div className="progress-bar-bg">
+                          <div className="progress-bar-fill" style={{ width: `${isCurrent ? pctFill : 0}%` }} />
+                        </div>
+                      </div>
+                      <span className="time" style={{ minWidth: 36 }}>{isCurrent && progress.duration ? formatTime(progress.duration) : song.duration}</span>
+                    </div>
+
+                    <div className="controls" style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-around" }}>
+                      <button className={`ctrl-btn ${isShuffle ? "active" : ""}`} onClick={() => setIsShuffle(s => !s)} aria-label="Shuffle"><i className="fas fa-random" /></button>
+                      <button className="ctrl-btn" onClick={handlePrev} aria-label="Previous" style={{ fontSize: 24 }}><i className="fas fa-step-backward" /></button>
+                      <button
+                        className="play-pause-btn"
+                        onClick={() => (isCurrent ? togglePlay() : playSong(idx))}
+                        aria-label="Play or Pause"
+                        style={{ width: 56, height: 56, fontSize: 22 }}
+                      >
+                        <i className={`fas ${isCurrent && isPlaying ? "fa-pause" : "fa-play"}`} />
+                      </button>
+                      <button className="ctrl-btn" onClick={handleNext} aria-label="Next" style={{ fontSize: 24 }}><i className="fas fa-step-forward" /></button>
+                      <button className={`ctrl-btn ${isRepeat ? "active" : ""}`} onClick={() => setIsRepeat(r => !r)} aria-label="Repeat"><i className="fas fa-redo" /></button>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <span className="time">{progress.duration ? formatTime(progress.duration) : currentSong.duration}</span>
-            </div>
-
-            <div className="controls" style={{ justifyContent: "space-around" }}>
-              <button className={`ctrl-btn ${isShuffle ? "active" : ""}`} onClick={() => setIsShuffle(s => !s)} aria-label="Shuffle"><i className="fas fa-random" /></button>
-              <button className="ctrl-btn" onClick={handlePrev} aria-label="Previous" style={{ fontSize: 24 }}><i className="fas fa-step-backward" /></button>
-              <button className="play-pause-btn" onClick={togglePlay} aria-label="Play or Pause" style={{ width: 56, height: 56, fontSize: 22 }}>
-                <i className={`fas ${isPlaying ? "fa-pause" : "fa-play"}`} />
-              </button>
-              <button className="ctrl-btn" onClick={handleNext} aria-label="Next" style={{ fontSize: 24 }}><i className="fas fa-step-forward" /></button>
-              <button className={`ctrl-btn ${isRepeat ? "active" : ""}`} onClick={() => setIsRepeat(r => !r)} aria-label="Repeat"><i className="fas fa-redo" /></button>
-            </div>
+              );
+            })}
           </div>
         </div>
       )}
@@ -948,6 +1082,7 @@ export default function App() {
             {[
               { id: "home", icon: "fa-home", label: "Home" },
               { id: "search", icon: "fa-search", label: "Search" },
+              { id: "reels", icon: "fa-film", label: "Reels" },
               { id: "library", icon: "fa-book", label: "Your Library" },
               { id: "liked", icon: "fa-heart", label: "Liked Songs" },
               { id: "queue", icon: "fa-list", label: "Queue" },
@@ -1209,6 +1344,96 @@ export default function App() {
                   );
                 })}
               </div>
+            </div>
+          )}
+
+          {activeView === "reels" && (
+            <div
+              style={{
+                height: "calc(100vh - 180px)",
+                overflowY: "auto",
+                scrollSnapType: "y mandatory",
+                borderRadius: 14,
+                background: "#000"
+              }}
+            >
+              {songs.slice(0, 20).map((song, idx) => {
+                const isCurrent = currentSong.id === song.id;
+                return (
+                  <div
+                    key={song.id}
+                    style={{
+                      position: "relative",
+                      height: "100%",
+                      minHeight: 420,
+                      scrollSnapAlign: "start",
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "flex-end",
+                      padding: "24px",
+                      overflow: "hidden",
+                      background: "#121212"
+                    }}
+                  >
+                    <img
+                      src={song.cover}
+                      alt=""
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        filter: "blur(24px) brightness(0.4)",
+                        transform: "scale(1.1)"
+                      }}
+                    />
+                    <div style={{ position: "relative", zIndex: 2, display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 16 }}>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <img
+                          src={song.cover}
+                          alt={song.title}
+                          style={{ width: 140, height: 140, borderRadius: 12, objectFit: "cover", marginBottom: 14, boxShadow: "0 10px 30px rgba(0,0,0,0.6)" }}
+                        />
+                        <div style={{ fontSize: 22, fontWeight: 800, color: "#fff", marginBottom: 4 }}>{song.title}</div>
+                        <div style={{ fontSize: 15, color: "#d1d5db", marginBottom: 12 }}>{song.artist}</div>
+                        <button
+                          className="green-btn"
+                          onClick={() => (isCurrent ? togglePlay() : playSong(idx))}
+                        >
+                          <i className={`fas ${isCurrent && isPlaying ? "fa-pause" : "fa-play"}`} />{" "}
+                          {isCurrent && isPlaying ? "Pause" : "Play Reel"}
+                        </button>
+                      </div>
+                      <div style={{ display: "flex", flexDirection: "column", gap: 16, alignItems: "center" }}>
+                        <button
+                          className={`like-btn ${likedIds.has(song.id) ? "liked" : ""}`}
+                          onClick={() => toggleLikeCurrent()}
+                          aria-label="Like Reel"
+                          style={{ fontSize: 24, color: likedIds.has(song.id) ? "#1db954" : "#fff" }}
+                        >
+                          <i className={`${likedIds.has(song.id) ? "fas" : "far"} fa-heart`} />
+                        </button>
+                        <button
+                          className="like-btn"
+                          onClick={() => {
+                            const shareText = `🎵 ${song.title} - ${song.artist}\n${window.location.origin}`;
+                            if (navigator.share) {
+                              navigator.share({ title: song.title, text: shareText, url: window.location.origin }).catch(() => {});
+                            } else if (navigator.clipboard) {
+                              navigator.clipboard.writeText(shareText).then(() => showToast("🔗 Song link copied!", "success")).catch(() => {});
+                            }
+                          }}
+                          aria-label="Share Reel"
+                          style={{ fontSize: 22, color: "#fff" }}
+                        >
+                          <i className="fas fa-share-alt" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           )}
 

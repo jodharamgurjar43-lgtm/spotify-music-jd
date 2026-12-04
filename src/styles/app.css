@@ -106,6 +106,21 @@ button { font-family: inherit; cursor: pointer; }
   animation-play-state: paused;
   transform: scaleY(0.25);
 }
+
+@keyframes reelSlideIn {
+  0% { opacity: 0; transform: translateY(28px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.reel-slide-in {
+  animation: reelSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
 .arrow-btn { width: 32px; height: 32px; border-radius: 50%; background: rgba(0,0,0,0.4); border: none; color: var(--text-white); font-size: 13px; display: flex; align-items: center; justify-content: center; }
 .search-bar { flex: 1; min-width: 0; max-width: 420px; position: relative; }
 .search-bar input { width: 100%; padding: 10px 16px 10px 40px; background: var(--input-bg); border: 2px solid transparent; border-radius: 24px; color: var(--text-white); font-size: 14px; outline: none; }

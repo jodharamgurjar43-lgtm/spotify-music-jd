@@ -8,6 +8,7 @@ const nodemailer = require("nodemailer");
 const {
   readDb,
   writeDb,
+  syncFromRedis,
   normalizePhone,
   formatPhoneDisplay,
   createOneDayTrial,
@@ -148,6 +149,10 @@ const PLANS = [
 ];
 
 const app = express();
+app.use(async (req, res, next) => {
+  await syncFromRedis();
+  next();
+});
 app.use(express.json({ limit: "1mb" }));
 
 function signToken(user) {

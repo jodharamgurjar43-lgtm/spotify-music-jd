@@ -16,17 +16,45 @@ function ensureDir() {
   }
 }
 
+const REDIS_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
+const REDIS_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
+const REDIS_KEY = "spotify_clone_db";
+let pendingRedisWrite = Promise.resolve();
+
+function normalizeDbShape(parsed) {
+  return {
+    users: Array.isArray(parsed?.users) ? parsed.users : [],
+    events: Array.isArray(parsed?.events) ? parsed.events : [],
+    payments: Array.isArray(parsed?.payments) ? parsed.payments : [],
+    otps: parsed?.otps && typeof parsed.otps === "object" ? parsed.otps : {},
+    jwtSecret: typeof parsed?.jwtSecret === "string" ? parsed.jwtSecret : ""
+  };
+}
+
+async function syncFromRedis() {
+  if (!REDIS_URL || !REDIS_TOKEN) return;
+  try {
+    await pendingRedisWrite;
+    const resp = await fetch(`${REDIS_URL}/get/${REDIS_KEY}`, {
+      headers: { Authorization: `Bearer ${REDIS_TOKEN}` }
+    });
+    if (!resp.ok) return;
+    const data = await resp.json();
+    if (data && data.result) {
+      const parsed = typeof data.result === "string" ? JSON.parse(data.result) : data.result;
+      memoryDb = normalizeDbShape(parsed);
+    }
+  } catch (_) {}
+}
+
 function readDb() {
+  if (REDIS_URL && REDIS_TOKEN) {
+    return memoryDb;
+  }
   try {
     if (fs.existsSync(DATA_FILE)) {
       const parsed = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
-      memoryDb = {
-        users: Array.isArray(parsed.users) ? parsed.users : [],
-        events: Array.isArray(parsed.events) ? parsed.events : [],
-        payments: Array.isArray(parsed.payments) ? parsed.payments : [],
-        otps: parsed.otps && typeof parsed.otps === "object" ? parsed.otps : {},
-        jwtSecret: typeof parsed.jwtSecret === "string" ? parsed.jwtSecret : ""
-      };
+      memoryDb = normalizeDbShape(parsed);
     }
   } catch (_) {}
   return memoryDb;
@@ -34,6 +62,20 @@ function readDb() {
 
 function writeDb(db) {
   memoryDb = db;
+  if (REDIS_URL && REDIS_TOKEN) {
+    pendingRedisWrite = pendingRedisWrite
+      .then(() =>
+        fetch(`${REDIS_URL}/set/${REDIS_KEY}`, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${REDIS_TOKEN}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(db)
+        })
+      )
+      .catch(() => {});
+  }
   try {
     ensureDir();
     fs.writeFileSync(DATA_FILE, JSON.stringify(db, null, 2), "utf8");
@@ -83,6 +125,7 @@ function sanitizeUser(user) {
 module.exports = {
   readDb,
   writeDb,
+  syncFromRedis,
   normalizePhone,
   formatPhoneDisplay,
   createOneDayTrial,

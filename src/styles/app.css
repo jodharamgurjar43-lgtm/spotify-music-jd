@@ -83,6 +83,29 @@ button { font-family: inherit; cursor: pointer; }
 .topbar { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; gap: 12px; padding: 12px 22px; background: var(--topbar-bg); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.05); }
 .menu-toggle-btn { display: none; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.08); border: none; color: var(--text-white); font-size: 15px; align-items: center; justify-content: center; flex-shrink: 0; }
 .nav-arrows { display: flex; gap: 8px; flex-shrink: 0; }
+
+@keyframes eqBounce {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+.eq-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 22px;
+}
+.eq-bar {
+  width: 4px;
+  height: 100%;
+  background: #1db954;
+  border-radius: 2px;
+  transform-origin: bottom;
+  animation: eqBounce 0.8s ease-in-out infinite;
+}
+.eq-bars.paused .eq-bar {
+  animation-play-state: paused;
+  transform: scaleY(0.25);
+}
 .arrow-btn { width: 32px; height: 32px; border-radius: 50%; background: rgba(0,0,0,0.4); border: none; color: var(--text-white); font-size: 13px; display: flex; align-items: center; justify-content: center; }
 .search-bar { flex: 1; min-width: 0; max-width: 420px; position: relative; }
 .search-bar input { width: 100%; padding: 10px 16px 10px 40px; background: var(--input-bg); border: 2px solid transparent; border-radius: 24px; color: var(--text-white); font-size: 14px; outline: none; }

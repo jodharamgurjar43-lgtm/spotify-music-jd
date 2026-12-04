@@ -793,14 +793,38 @@ export default function App() {
                   {currentSong.artist}
                 </div>
               </div>
-              <button
-                className={`like-btn ${likedIds.has(currentSong.id) ? "liked" : ""}`}
-                onClick={toggleLikeCurrent}
-                aria-label="Like Song"
-                style={{ fontSize: 22 }}
-              >
-                <i className={`${likedIds.has(currentSong.id) ? "fas" : "far"} fa-heart`} />
-              </button>
+              <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                <button
+                  className="like-btn"
+                  onClick={() => {
+                    const shareText = `🎵 ${currentSong.title} - ${currentSong.artist}\n${window.location.origin}`;
+                    if (navigator.share) {
+                      navigator.share({ title: currentSong.title, text: shareText, url: window.location.origin }).catch(() => {});
+                    } else if (navigator.clipboard) {
+                      navigator.clipboard.writeText(shareText).then(() => showToast("🔗 Song link copied!", "success")).catch(() => {});
+                    }
+                  }}
+                  aria-label="Share Song"
+                  style={{ fontSize: 20 }}
+                >
+                  <i className="fas fa-share-alt" />
+                </button>
+                <button
+                  className={`like-btn ${likedIds.has(currentSong.id) ? "liked" : ""}`}
+                  onClick={toggleLikeCurrent}
+                  aria-label="Like Song"
+                  style={{ fontSize: 22 }}
+                >
+                  <i className={`${likedIds.has(currentSong.id) ? "fas" : "far"} fa-heart`} />
+                </button>
+              </div>
+            </div>
+            <div className={`eq-bars ${isPlaying ? "" : "paused"}`} aria-hidden="true">
+              <span className="eq-bar" style={{ animationDelay: "0s" }} />
+              <span className="eq-bar" style={{ animationDelay: "0.15s" }} />
+              <span className="eq-bar" style={{ animationDelay: "0.3s" }} />
+              <span className="eq-bar" style={{ animationDelay: "0.1s" }} />
+              <span className="eq-bar" style={{ animationDelay: "0.25s" }} />
             </div>
           </div>
 

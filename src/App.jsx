@@ -230,15 +230,27 @@ export default function App() {
 
   // YouTube IFrame API setup
   useEffect(() => {
-    window.onYouTubeIframeAPIReady = () => {
+    function initYtPlayer() {
+      if (ytPlayerRef.current || !window.YT || !window.YT.Player) return;
       ytPlayerRef.current = new window.YT.Player("ytPlayer", {
         height: "135",
         width: "240",
-        playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1 },
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          rel: 0,
+          playsinline: 1,
+          origin: window.location.origin
+        },
         events: {
           onReady: () => {
             ytReadyRef.current = true;
-            ytPlayerRef.current.setVolume(volume);
+            if (!isMuted && typeof ytPlayerRef.current.unMute === "function") {
+              ytPlayerRef.current.unMute();
+            }
+            ytPlayerRef.current.setVolume(isMuted ? 0 : volume);
             if (pendingYtRef.current && activeEngineRef.current === "youtube") {
               const vid = pendingYtRef.current;
               pendingYtRef.current = null;
@@ -247,7 +259,9 @@ export default function App() {
           },
           onStateChange: e => {
             if (activeEngineRef.current !== "youtube") return;
-            if (e.data === window.YT.PlayerState.PLAYING) {
+            if (e.data === window.YT.PlayerState.CUED && hasStartedRef.current) {
+              ytPlayerRef.current.playVideo();
+            } else if (e.data === window.YT.PlayerState.PLAYING) {
               setIsPlaying(true);
               const dur = ytPlayerRef.current.getDuration();
               if (dur > 0) setProgress(p => ({ ...p, duration: dur }));
@@ -267,7 +281,13 @@ export default function App() {
           }
         }
       });
-    };
+    }
+
+    if (window.YT && window.YT.Player) {
+      initYtPlayer();
+    } else {
+      window.onYouTubeIframeAPIReady = initYtPlayer;
+    }
 
     if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
       const tag = document.createElement("script");
@@ -327,11 +347,16 @@ export default function App() {
       activeEngineRef.current = "youtube";
       setIsPlaying(true);
       if (ytReadyRef.current && ytPlayerRef.current && typeof ytPlayerRef.current.loadVideoById === "function") {
+        if (!isMuted && typeof ytPlayerRef.current.unMute === "function") {
+          ytPlayerRef.current.unMute();
+        }
+        if (typeof ytPlayerRef.current.setVolume === "function") {
+          ytPlayerRef.current.setVolume(isMuted ? 0 : volume);
+        }
         ytPlayerRef.current.loadVideoById(song.youtubeId);
       } else {
         pendingYtRef.current = song.youtubeId;
       }
-      if (!fullPlayerOpen) showToast(`🎵 Full Song: ${song.title}`, "success");
       return;
     }
 
@@ -360,14 +385,22 @@ export default function App() {
       audioRef.current.play().catch(() => {});
     }
     setIsPlaying(true);
-    showToast(`🎵 Now Playing: ${song.title}`, "success");
   }
 
   function togglePlay() {
     if (!hasStartedRef.current) { playSong(currentIndex); return; }
     if (activeEngineRef.current === "youtube" && ytReadyRef.current && ytPlayerRef.current) {
-      if (isPlaying) ytPlayerRef.current.pauseVideo();
-      else ytPlayerRef.current.playVideo();
+      if (isPlaying) {
+        ytPlayerRef.current.pauseVideo();
+      } else {
+        if (!isMuted && typeof ytPlayerRef.current.unMute === "function") {
+          ytPlayerRef.current.unMute();
+        }
+        if (typeof ytPlayerRef.current.setVolume === "function") {
+          ytPlayerRef.current.setVolume(isMuted ? 0 : volume);
+        }
+        ytPlayerRef.current.playVideo();
+      }
       setIsPlaying(!isPlaying);
       return;
     }
